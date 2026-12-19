@@ -399,6 +399,14 @@ body:has(.lightbox[open]) .project-sequence {
   font-size: clamp(1.05rem, 1.8vw, 1.35rem);
 }
 
+.project-page__footnote {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: var(--grid-gap);
+  border-top: var(--border-thickness) solid var(--border-color);
+  color: var(--muted-color);
+}
+
 .project-page__meta {
   margin: clamp(2rem, 4vw, 4rem) 0 0;
   display: grid;

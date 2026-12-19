@@ -1,116 +1,138 @@
 ---
+import { withBase } from '../config';
+import { getVisibleProjects } from '../lib/projects';
+import { shot, units } from '../lib/evangelion';
+
 interface Props { unit: number }
 const { unit } = Astro.props;
-const views = ['top', 'markings', 'buttons', 'outline'];
-const shots = views.map(view => {
-  const prefix = '/images/evangelion/eva-0' + unit + '-' + view + '-';
-  return {
-    src: prefix + '1080.webp',
-    srcset: [720, 1080, 1800].map(width => prefix + width + '.webp ' + width + 'w').join(', ')
+const hero = shot(unit, 0);
+const projects = getVisibleProjects();
+const routes = units.map(({ name }) => {
+  const index = projects.findIndex(p => p.slug === name.toLowerCase() + '-fightstick');
+  const link = (offset: number) => {
+    const project = projects[(index + offset + projects.length) % projects.length];
+    return { href: withBase('/projects/' + project.slug + '/'), title: project.data.title };
   };
+  return { current: link(0), previous: link(-1), next: link(1) };
 });
 ---
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>EVA-0{unit} Fightstick | Evangelion Fightstick Collection — Micah Rodriguez</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-</head><body data-unit={unit}>
-<style is:inline>
-*{box-sizing:border-box}body{display:block;line-height:normal;margin:0;color:#111;background:white;font:16px Arial,Helvetica,sans-serif;letter-spacing:-.035em}a,button{color:inherit}button{font:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer}a{text-decoration:none}a:hover,button.link:hover{text-decoration:underline}a,button{text-underline-offset:3px}button:focus-visible,a:focus-visible{outline:3px solid #5645cd;outline-offset:3px}
-.shell{width:95%;max-width:1550px;margin:auto}header{border-bottom:1px solid #dedede}nav,nav div,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:24px}nav{height:72px}nav a:first-child{font-weight:600}nav div a:first-child{text-decoration:underline;font-weight:400}.bar{margin:34px 0 48px}.bar a:before{content:'←';margin-right:9px}
-main{display:grid;grid-template-columns:1fr 1fr;column-gap:5%;row-gap:65px}h1{font-size:clamp(36px,3.55vw,62px);letter-spacing:-.06em;line-height:1.04;margin:0 0 22px;font-weight:800;text-wrap:balance}
-p{font-size:clamp(19px,1.6vw,25px);line-height:1.45;margin:0;max-width:44ch;letter-spacing:-.035em}figure,dl{margin:0}dl{margin-top:38px}dt,small,.muted{color:#616161}dd{margin:8px 0 20px 32px;line-height:1.45}figure{min-width:0}.stage{width:100%;aspect-ratio:1.5;position:relative;display:block;cursor:zoom-in;overflow:hidden;background:white;border:1px solid #dedede}.stage img{height:100%;width:100%;object-fit:contain;display:block}.expand{position:absolute;bottom:12px;right:12px;width:32px;height:32px;background:#ffffffe6;display:grid;place-items:center;font-size:22px}
-.units{display:flex;gap:5%;margin:14px 0 12px}.units button{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;white-space:nowrap;border-bottom:2px solid #ddd}.units button:hover{background:#f5f5f5}.units button[aria-pressed=true]{border-color:#111;font-weight:700}.units span{width:16px;height:16px;border:1px solid #0002;border-radius:50%;background:var(--color)}
-small{font-size:14px;letter-spacing:-.01em}.notes{grid-column:1/-1;border-top:1px solid #ccc;padding-top:25px}.title{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin-bottom:24px}h2{font-size:30px;letter-spacing:-.055em;margin:0}h3{margin:18px 0 7px;font-size:20px;letter-spacing:-.04em}.details{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6%}.details p{font-size:17px;color:#444;max-width:38ch}.detail{display:block;width:100%;aspect-ratio:1.5;cursor:zoom-in;overflow:hidden;background:white}.detail img{display:block;width:100%;height:100%;object-fit:contain}
-footer{margin-top:70px;padding:24px 0 38px;border-top:1px solid #ccc;flex-wrap:wrap;font-size:14px;letter-spacing:-.01em}footer button{text-decoration:underline}dialog{width:100vw;max-width:none;height:100dvh;max-height:none;background:#191919;border:none;padding:0;margin:0;color:white}dialog::backdrop{background:#191919}dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}dialog .bar{margin:0;padding:12px 24px}dialog img{background:white;width:100%;height:100%;object-fit:contain;min-height:0}dialog .bar{margin:0;gap:12px}dialog button{min-width:44px;min-height:44px}dialog .close{font-size:32px}body:has(dialog[open]){overflow:hidden}
-@media(max-width:850px){.shell{width:91%}nav{font-size:14px;height:60px}nav div{gap:15px}nav{gap:8px}.bar{margin:22px 0 28px;font-size:14px}main{grid-template-columns:1fr;gap:34px}article{display:contents}h1{grid-row:1;font-size:clamp(32px,7vw,48px);margin:0}figure{grid-row:2}dl{margin-top:26px}dd{margin-left:18px}.details{grid-template-columns:1fr;gap:30px}.details p{max-width:none}.units{gap:3%;margin-top:6px}.units button{font-size:15px;gap:6px}.units span{width:13px;height:13px}h2{font-size:26px}footer{margin-top:44px;gap:16px}.title{margin-bottom:18px}p{max-width:100%}}
-@media(max-width:380px){nav,nav div{gap:9px;font-size:13px}.units button{font-size:14px}}
-article p + p{margin-top:18px}
-#orbit-note{font-size:16px;line-height:1.5;letter-spacing:-.02em;max-width:none}
 
-footer{align-items:flex-start;flex-direction:column;gap:16px}
+<section class="gallery" aria-label="Evangelion Fightstick Collection" data-eva-gallery data-current={unit}>
+  <div class="gallery__viewer">
+    <figure class="gallery__slide">
+      <button class="gallery__open" type="button" data-eva-view="0" aria-label={hero.label}>
+        <img class="gallery__image" src={hero.src} srcset={hero.srcset} alt={hero.alt}
+          width="1800" height="1200" fetchpriority="high"
+          sizes="(max-width: 48rem) 96vw, (min-width: 112rem) 810px, 45vw" />
+      </button>
+    </figure>
+    <button class="gallery__arrow gallery__arrow--previous" type="button" data-step="-1" aria-label="Previous unit">&larr;</button>
+    <button class="gallery__arrow gallery__arrow--next" type="button" data-step="1" aria-label="Next unit">&rarr;</button>
+  </div>
+  <nav class="units" aria-label="Choose a unit">
+    {units.map(({ name, color }, i) => (
+      <a href={routes[i].current.href} data-unit={i} data-route={JSON.stringify(routes[i])}
+         aria-current={i === unit ? 'page' : undefined}>
+        <span style={{ backgroundColor: color }}></span>{name}
+      </a>
+    ))}
+  </nav>
+  <dialog class="lightbox" aria-label="Full screen gallery">
+    <p class="caption" aria-live="polite"></p>
+    <button class="lightbox__close" type="button" aria-label="Close image viewer">Close</button>
+    <div class="lightbox__viewer">
+      <figure class="lightbox__slide"><img class="lightbox__image" alt="" /></figure>
+    </div>
+    <button class="lightbox__arrow lightbox__arrow--previous" type="button" data-step="-1" aria-label="Previous unit">&larr;</button>
+    <button class="lightbox__arrow lightbox__arrow--next" type="button" data-step="1" aria-label="Next unit">&rarr;</button>
+  </dialog>
+</section>
 
-.shell h1,.shell h2,.shell h3{margin-top:0}.shell figure{margin:0}.shell dd{margin-inline-start:32px}@media(max-width:850px){.shell dd{margin-inline-start:18px}}
+<style>
+  .units { display: flex; gap: var(--grid-gap); margin-top: var(--grid-gap); }
+  .units a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    font-weight: var(--font-weight-interface);
+    border-bottom: var(--border-thickness) solid var(--border-color);
+  }
+  .units a[aria-current] { border-color: currentColor; font-weight: var(--font-weight-heading); }
+  .units span { width: 0.85rem; height: 0.85rem; border-radius: 50%; }
+  .caption { margin: 1rem 6rem 0 1rem; line-height: 2.75rem; }
+  .lightbox__image { background: var(--page-background); }
 </style>
-<header><nav class="shell"><a href="/">Micah Rodriguez</a><div><a href="/">Projects</a><a href="/about/">About</a><a href="/contact/">Contact</a></div></nav></header>
-<div class="shell"><div class="bar"><a href="/?restore=projects">Back to Projects</a></div>
-<main>
-<figure>
-<button class="stage" aria-label="View selected fightstick full screen"><img id="hero" srcset={shots[0].srcset} src={shots[0].src} alt={'EVA-0' + unit + ' leverless fightstick'} fetchpriority="high" width="1800" height="1200" sizes="(max-width:850px) 91vw, (min-width:1632px) 737px, 45vw"><span class="expand" aria-hidden="true">⤢</span></button>
-<div class="units" role="group" aria-label="Choose a unit">
-<button style="--color:#e4e3ec" aria-pressed={unit === 0}><span></span>EVA-00</button>
-<button style="--color:#8e61bd" aria-pressed={unit === 1}><span></span>EVA-01</button>
-<button style="--color:#cc3938" aria-pressed={unit === 2}><span></span>EVA-02</button>
-</div></figure>
-<article><h1>Evangelion Fightstick Collection</h1>
-<div><p>I wanted to make a fightstick that belonged in the world it was inspired by...</p>
-<p>Inspired by the fictional sci-fi world of <i>Neon Genesis Evangelion</i>. This collection of Hitbox fightsticks dons the designs of the three EVA units. Equipment markings, handling instructions, and identification codes bring each unit's identity into a cohesive design system.</p>
-<dl><dt>Disciplines</dt><dd>Graphic Design, Product Visualization</dd><dt>Year</dt><dd>2026</dd><dt>Project type</dt><dd>Personal project</dd>
-<dt>Tools Used</dt><dd>Adobe Photoshop, Adobe Illustrator, Orbit*</dd></dl></div></article>
-<section class="notes"><div class="title"><h2>Panel details</h2><span id="unitName" aria-live="polite"></span></div>
-<div class="details">
-<div><button type="button" class="detail"><img src={shots[1].src} srcset={shots[1].srcset} alt="NERV equipment markings" loading="lazy" decoding="async" width="1800" height="1200" sizes="(max-width:850px) 91vw, (min-width:1632px) 490px, 30vw"></button><h3>Equipment markings</h3><p>The NERV lettering and striped warning block fill the space to the left of the controls.</p></div>
-<div><button type="button" class="detail"><img src={shots[2].src} srcset={shots[2].srcset} alt="Button caps and rings" loading="lazy" decoding="async" width="1800" height="1200" sizes="(max-width:850px) 91vw, (min-width:1632px) 490px, 30vw"></button><h3>Button colors</h3><p id="buttonNote"></p></div>
-<div><button type="button" class="detail"><img src={shots[3].src} srcset={shots[3].srcset} alt="Top border around the mounting screw" loading="lazy" decoding="async" width="1800" height="1200" sizes="(max-width:850px) 91vw, (min-width:1632px) 490px, 30vw"></button><h3>Panel outline</h3><p>A thin line steps around each corner screw, tying the graphics to the shape of the hardware.</p></div>
-</div></section></main>
-<footer>
-<p id="orbit-note" role="note">* Orbit is an app I developed to create and render 3D product mockups.</p></footer></div>
-<dialog aria-label="Full screen gallery"><div class="bar"><b id="fullName" aria-live="polite"></b><button class="close" aria-label="Close">×</button></div><img id="full" alt=""><div class="bar"><button id="prev">← Previous unit</button><button id="next">Next unit →</button></div></dialog>
-<script is:inline>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const labels=['White, blue and orange','Purple, green and orange','Red, orange and charcoal'];
-const notes=['White caps keep the panel quiet. Three orange rings pick out individual buttons across the top row.','Orange marks all four directions, including the thumb button. Green groups the eight action buttons.','The directional buttons carry the red of the faceplate into the controls. Orange shifts from the rings to the action caps.'];
-const assets = [0, 1, 2].map(unit =>
- ['top', 'markings', 'buttons', 'outline'].map(view => {
-   const prefix = '/images/evangelion/eva-0' + unit + '-' + view + '-';
-   return {
-     src: prefix + '1080.webp', full: prefix + '1800.webp',
-     set: [720, 1080, 1800].map(w => prefix + w + '.webp ' + w + 'w').join(', ')
-   };
- })
-);
-const dialog=$('dialog'), names=['EVA-00','EVA-01','EVA-02'];
-const views=['Full panel','Equipment markings','Button colors','Panel outline'];
-const images=[$('#hero'),...$$('.detail img')];
-const zoomButtons=[$('.stage'),...$$('.detail')];
-const alts=['leverless fightstick','NERV lettering and handling instructions','directional and action buttons','corner screw, panel border and top buttons'];
-let current=Number(document.body.dataset.unit),view=0;
-function alt(i,j){
- return names[i]+' '+alts[j]+(j===0?', '+labels[i].toLowerCase():'');
-}
-function show(n){
- current=(n+3)%3;
- if (location.protocol==='https:' || location.protocol==='http:') {
-   const path='/projects/eva-0'+current+'-fightstick/';
-   if(location.pathname!==path) history.replaceState(history.state,'',path+location.search+location.hash);
-   document.title=document.title.replace(/EVA-0[012]/,'EVA-0'+current);
- }
- $$('.units button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)));
- images.forEach((img,j)=>{
-  const pic=assets[current][j];
-  if(pic.set)img.srcset=pic.set;
-  img.src=pic.src;
-  img.alt=alt(current,j);
-  zoomButtons[j].setAttribute('aria-label','Enlarge '+names[current]+' '+views[j].toLowerCase());
- });
- $('#unitName').textContent=names[current];
- $('#buttonNote').textContent=notes[current];
- if(dialog.open)updateFull();
-}
-function updateFull(){
- $('#full').src=assets[current][view].full;
- $('#full').alt=alt(current,view);
- $('#fullName').textContent=names[current]+' / '+views[view];
-}
-$$('.units button').forEach((b,i)=>b.onclick=()=>show(i));
-zoomButtons.forEach((b,j)=>b.onclick=()=>{view=j;updateFull();dialog.showModal()});
-$('.close').onclick=()=>dialog.close();
-$('#prev').onclick=()=>show(current-1);
-$('#next').onclick=()=>show(current+1);
-document.addEventListener('keydown',e=>{
- if(!['ArrowRight','ArrowLeft'].includes(e.key)||e.ctrlKey||e.altKey||e.metaKey)return;
- e.preventDefault();show(current+(e.key==='ArrowRight'?1:-1));
- if(document.activeElement.closest('.units'))$$('.units button')[current].focus()
-});
-show(Number(document.body.dataset.unit));
 
-</script></body></html>
+<script>
+  import { notes, shot, units, views } from '../lib/evangelion';
+
+  const gallery = document.querySelector<HTMLElement>('[data-eva-gallery]')!;
+  const links = Array.from(gallery.querySelectorAll<HTMLAnchorElement>('[data-unit]'));
+  const panels = document.querySelectorAll<HTMLButtonElement>('[data-eva-view]');
+  const dialog = gallery.querySelector('dialog')!;
+  let current = Number(gallery.dataset.current);
+  let view = 0;
+
+  function updateLightbox() {
+    const image = shot(current, view);
+    const full = dialog.querySelector('img')!;
+    full.src = image.full;
+    full.alt = image.alt;
+    dialog.querySelector('.caption')!.textContent = units[current].name + ' / ' + views[view].title;
+  }
+
+  function selectUnit(index: number) {
+    current = (index + units.length) % units.length;
+    const route = JSON.parse(links[current].dataset.route!);
+    history.replaceState(history.state, '', route.current.href + location.search + location.hash);
+    document.title = document.title.replace(/EVA-0[012]/, units[current].name);
+    // Keep the portfolio navigation aligned with the selected project.
+    for (const direction of ['previous', 'next']) {
+      const link = document.querySelector<HTMLAnchorElement>('.project-sequence__link--' + direction);
+      if (!link) continue;
+      link.href = route[direction].href;
+      link.title = route[direction].title;
+      link.setAttribute('aria-label', (direction === 'next' ? 'Next' : 'Previous') + ' project: ' + link.title);
+    }
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    panels.forEach(button => {
+      const image = shot(current, Number(button.dataset.evaView));
+      const img = button.querySelector('img')!;
+      img.srcset = image.srcset;
+      img.src = image.src;
+      img.alt = image.alt;
+      button.setAttribute('aria-label', image.label);
+    });
+    document.querySelector('[data-unit-name]')!.textContent = units[current].name;
+    document.querySelector('[data-button-note]')!.textContent = notes[current];
+    if (dialog.open) updateLightbox();
+  }
+
+  links.forEach((link, i) => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    selectUnit(i);
+  }));
+  gallery.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button => {
+    button.addEventListener('click', () => selectUnit(current + Number(button.dataset.step)));
+  });
+  panels.forEach(button => button.addEventListener('click', () => {
+    view = Number(button.dataset.evaView);
+    updateLightbox();
+    dialog.showModal();
+  }));
+  dialog.querySelector('.lightbox__close')!.addEventListener('click', () => dialog.close());
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    selectUnit(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    if (document.activeElement?.closest('.units')) links[current].focus();
+  });
+</script>

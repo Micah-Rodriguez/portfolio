@@ -1,0 +1,44 @@
+---
+import { notes, shot, units, views } from '../lib/evangelion';
+
+interface Props { unit: number }
+const { unit } = Astro.props;
+const descriptions = [
+  'The NERV lettering and striped warning block fill the space to the left of the controls.',
+  notes[unit],
+  'A thin line steps around each corner screw, tying the graphics to the shape of the hardware.',
+];
+---
+
+<section class="panels" aria-labelledby="panel-title">
+  <h2 id="panel-title">Panel details <span data-unit-name aria-live="polite">{units[unit].name}</span></h2>
+  <div class="panels__grid">
+    {views.slice(1).map((view, i) => {
+      const image = shot(unit, i + 1);
+      return (
+        <div>
+          <button type="button" data-eva-view={i + 1} aria-label={image.label}>
+            <img src={image.src} srcset={image.srcset} alt={image.alt} width="1800" height="1200"
+              sizes="(max-width: 48rem) 96vw, (min-width: 112rem) 560px, 31vw" loading="lazy" decoding="async" />
+          </button>
+          <h3>{view.title}</h3>
+          <p data-button-note={view.id === 'buttons' ? '' : undefined}>{descriptions[i]}</p>
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .panels { grid-column: 1 / -1; }
+  h2 { display: flex; justify-content: space-between; }
+  span, p { color: var(--muted-color); }
+  .panels__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
+  button { display: block; width: 100%; padding: 0; background: var(--page-background); border: var(--border-thickness) solid var(--border-color); cursor: zoom-in; }
+  img { width: 100%; height: auto; }
+  h3 { font-size: 1rem; margin: 0.75rem 0 0.2rem; font-weight: var(--font-weight-heading); }
+  p { margin: 0; max-width: 42ch; }
+  @media (max-width: 48rem) {
+    .panels__grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>
