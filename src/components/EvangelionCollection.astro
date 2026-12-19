@@ -49,6 +49,11 @@ const routes = units.map(({ name }) => {
 </section>
 
 <style>
+  .gallery { container-type: inline-size; }
+  /* The unit links remain available when the arrows would cover the faceplate. */
+  @container (max-width: 35rem) {
+    .gallery__arrow { display: none; }
+  }
   .units { display: flex; gap: var(--grid-gap); margin-top: var(--grid-gap); }
   .units a {
     flex: 1;
@@ -63,7 +68,7 @@ const routes = units.map(({ name }) => {
   .units a[aria-current] { border-color: currentColor; font-weight: var(--font-weight-heading); }
   .units span { width: 0.85rem; height: 0.85rem; border-radius: 50%; }
   .caption { margin: 1rem 6rem 0 1rem; line-height: 2.75rem; }
-  .lightbox__image { background: var(--page-background); }
+
 </style>
 
 <script>
