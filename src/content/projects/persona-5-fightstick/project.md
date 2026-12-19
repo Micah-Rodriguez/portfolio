@@ -2,7 +2,7 @@
 title: "Persona 5 Fightstick"
 year: 2026
 disciplines:
-  - "Graphic Design"
+  - "Fightstick Design"
   - "Product Design"
   - "Product Photography"
 company: "Freelance"

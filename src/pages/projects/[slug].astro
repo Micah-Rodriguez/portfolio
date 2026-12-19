@@ -1,4 +1,5 @@
 ---
+import EvangelionCollection from '../../components/EvangelionCollection.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectGallery from '../../components/ProjectGallery.astro';
 import { siteConfig, withBase } from '../../config';
@@ -28,8 +29,10 @@ interface Props {
 
 const { project, previousProject, nextProject } = Astro.props;
 const DescriptionContent = project.DescriptionContent;
+const eva = /^eva-0([012])-fightstick$/.exec(project.slug);
 ---
 
+{eva ? <EvangelionCollection unit={Number(eva[1])} /> : (
 <BaseLayout
   title={`${project.data.title} — ${siteConfig.title}`}
   description={project.data.description || `${project.data.title} project.`}
@@ -82,3 +85,4 @@ const DescriptionContent = project.DescriptionContent;
     </header>
   </article>
 </BaseLayout>
+)}
